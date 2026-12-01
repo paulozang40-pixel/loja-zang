@@ -43,7 +43,7 @@ export default async (req) => {
         try { await avisarPedidoPago(pedido, site); pedido.avisado = true; }
         catch (e) { console.error('aviso por e-mail', e.message); }
       }
-      if (!pedido.superfrete && (process.env.SUPERFRETE_ENVIAR_CARRINHO ?? 'sim') === 'sim' && !pedido.alerta
+      if (!pedido.superfrete && (process.env.SUPERFRETE_ENVIAR_CARRINHO || 'sim') === 'sim' && !pedido.alerta
           && await reservar(`${pedido.id}-superfrete`)) {
         try { pedido.superfrete = await adicionarAoCarrinho(pedido); }
         catch (e) { console.error('carrinho SuperFrete', e.message); pedido.superfreteErro = e.message.slice(0, 300); }

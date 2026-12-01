@@ -1,6 +1,7 @@
 import { timingSafeEqual } from 'node:crypto';
 import { buscar, listar, salvar } from '../../server/pedidos.mjs';
 import { json, lerCorpo, tratarErro } from '../../server/util.mjs';
+import { adicionarAoCarrinho } from '../../server/superfrete.mjs';
 
 function autorizado(req) {
   const senha = process.env.ADMIN_SENHA || '';
@@ -21,9 +22,18 @@ export default async (req) => {
   try {
     if (req.method === 'GET') return json({ pedidos: await listar() });
     if (req.method === 'POST') {
-      const { id, status, rastreio } = await lerCorpo(req);
+      const { id, status, rastreio, enviarSuperfrete } = await lerCorpo(req);
       const p = await buscar(id);
       if (!p) return json({ erro: 'Pedido não encontrado.' }, 404);
+      // Manda à mão para o carrinho da SuperFrete um pedido pago que não foi sozinho
+      if (enviarSuperfrete) {
+        if (p.status !== 'pago') return json({ erro: 'Só pedidos pagos podem ir para a SuperFrete.' }, 400);
+        if (p.superfrete) return json({ erro: 'Este pedido já está na SuperFrete.' }, 409);
+        try { p.superfrete = await adicionarAoCarrinho(p); delete p.superfreteErro; }
+        catch (e) { p.superfreteErro = e.message.slice(0, 300); await salvar(p); return json({ erro: `A SuperFrete recusou: ${p.superfreteErro}`, pedido: p }, 502); }
+        await salvar(p);
+        return json({ ok: true, pedido: p });
+      }
       if (status) {
         if (!STATUS.includes(status)) return json({ erro: 'Status inválido.' }, 400);
         p.status = status;

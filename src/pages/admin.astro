@@ -59,6 +59,7 @@ import Base from '../layouts/Base.astro';
             <select data-st="${esc(p.id)}">${Object.entries(NOMES).map(([k, v]) => `<option value="${k}" ${k === p.status ? 'selected' : ''}>${v}</option>`).join('')}</select>
             <input type="text" data-rt="${esc(p.id)}" value="${esc(p.rastreio || '')}" placeholder="Código de rastreio" aria-label="Código de rastreio">
             <button class="btn btn-ink btn-sm" type="button" data-salvar="${esc(p.id)}">Salvar</button>
+            ${p.status === 'pago' && !p.superfrete ? `<button class="btn btn-line btn-sm" type="button" data-sf="${esc(p.id)}">Enviar para a SuperFrete</button>` : ''}
           </div></td></tr>`;
     }).join('') || '<tr><td colspan="6">Nenhum pedido aqui.</td></tr>';
   }
@@ -69,6 +70,13 @@ import Base from '../layouts/Base.astro';
   $('#login').addEventListener('submit', (e) => { e.preventDefault(); senha = $('#senha').value; sessionStorage.setItem('zang-adm', senha); carregar(); });
   $('#filtro').addEventListener('change', render);
   $('#atualizar').addEventListener('click', carregar);
+  document.addEventListener('click', async (e) => {
+    const sf = e.target.closest('[data-sf]'); if (!sf) return;
+    const id = sf.dataset.sf;
+    sf.disabled = true; sf.textContent = 'Enviando...';
+    try { const j = await api('POST', { id, enviarSuperfrete: true }); pedidos = pedidos.map((p) => (p.id === id ? j.pedido : p)); render(); }
+    catch (err) { alert(err.message); sf.disabled = false; sf.textContent = 'Enviar para a SuperFrete'; }
+  });
   document.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-salvar]'); if (!b) return;
     const id = b.dataset.salvar;

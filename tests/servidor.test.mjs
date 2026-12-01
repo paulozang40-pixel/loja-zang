@@ -274,3 +274,21 @@ test('checkout com cupom abaixo do mínimo é recusado com a explicação', asyn
   assert.equal(r.status, 422);
   assert.match((await r.json()).erro, /R\$\s?50,00/);
 });
+
+test('SUPERFRETE_ENVIAR_CARRINHO vazio ainda manda para a SuperFrete', async () => {
+  process.env.SUPERFRETE_ENVIAR_CARRINHO = '';
+  try {
+    const r = await checkout(post('https://x/api/checkout', { cliente: CLIENTE, itens: [{ id: 'hinos-antigos--luxo', qtd: 2 }], freteServico: 2 }));
+    const { pedido: id } = await r.json();
+    const p0 = await pedidos.buscar(id);
+    respostaMP = { id: 777, status: 'approved', external_reference: id, transaction_amount: p0.total, payment_method_id: 'pix' };
+    const antes = chamadas.length;
+    const w = await webhook(new Request('https://x/api/mp-webhook?data.id=777&type=payment', {
+      method: 'POST', body: JSON.stringify({ type: 'payment', data: { id: '777' } }),
+      headers: { 'x-signature': assinar('777', 'r9'), 'x-request-id': 'r9' },
+    }));
+    assert.equal(w.status, 200);
+    assert.ok(chamadas.slice(antes).some((c) => c.url.includes('/api/v0/cart')));
+    assert.ok((await pedidos.buscar(id)).superfrete);
+  } finally { delete process.env.SUPERFRETE_ENVIAR_CARRINHO; }
+});
