@@ -95,6 +95,7 @@ export async function adicionarAoCarrinho(pedido) {
     to: {
       name: c.nome, address: c.endereco, number: c.numero, complement: c.complemento || '',
       district: c.bairro, city: c.cidade, state_abbr: c.uf, postal_code: c.cep, email: c.email,
+      ...(c.documento ? { document: c.documento } : {}),
     },
     service: pedido.frete.servico,
     products: pedido.itens.map((l) => ({ name: l.nome.slice(0, 100), quantity: String(l.qtd), unitary_value: l.precoUnit.toFixed(2) })),

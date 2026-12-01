@@ -51,7 +51,7 @@ import Base from '../layouts/Base.astro';
       return `<tr>
         <td>${new Date(p.criadoEm).toLocaleString('pt-BR')}</td>
         <td><b>${esc(p.id)}</b>${p.alerta ? `<br><span class="err">${esc(p.alerta)}</span>` : ''}${p.superfrete ? '<br><span class="hint">Na SuperFrete</span>' : ''}${p.superfreteErro ? `<br><span class="err">SuperFrete: ${esc(p.superfreteErro)}</span>` : ''}</td>
-        <td><b>${esc(c.nome)}</b><br>${esc(c.endereco)}, ${esc(c.numero)}${c.complemento ? ' - ' + esc(c.complemento) : ''}<br>${esc(c.bairro)} - ${esc(c.cidade)}/${esc(c.uf)} - ${esc(c.cep)}<br><a href="https://wa.me/55${esc(c.telefone.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(c.telefone)}</a> · ${esc(c.email)}</td>
+        <td><b>${esc(c.nome)}</b>${c.documento ? `<br><span class="hint">${c.documento.length === 11 ? 'CPF' : 'CNPJ'} ${esc(c.documento)}</span>` : ''}<br>${esc(c.endereco)}, ${esc(c.numero)}${c.complemento ? ' - ' + esc(c.complemento) : ''}<br>${esc(c.bairro)} - ${esc(c.cidade)}/${esc(c.uf)} - ${esc(c.cep)}<br><a href="https://wa.me/55${esc(c.telefone.replace(/\D/g, ''))}" target="_blank" rel="noopener">${esc(c.telefone)}</a> · ${esc(c.email)}</td>
         <td>${p.itens.map((i) => `${i.qtd}x ${esc(i.nome)}`).join('<br>')}<br>${p.cupom ? `<span class="hint">Cupom ${esc(p.cupom.codigo)}: - ${brl(p.cupom.desconto)}</span><br>` : ''}<span class="hint">${esc(p.frete.nome)}: ${brl(p.frete.preco)}</span></td>
         <td><b>${brl(p.total)}</b></td>
         <td><span class="st ${esc(p.status)}">${NOMES[p.status] || esc(p.status)}</span>
@@ -74,7 +74,13 @@ import Base from '../layouts/Base.astro';
     const sf = e.target.closest('[data-sf]'); if (!sf) return;
     const id = sf.dataset.sf;
     sf.disabled = true; sf.textContent = 'Enviando...';
-    try { const j = await api('POST', { id, enviarSuperfrete: true }); pedidos = pedidos.map((p) => (p.id === id ? j.pedido : p)); render(); }
+    const ped = pedidos.find((p) => p.id === id);
+    let documento;
+    if (!ped?.cliente?.documento) {
+      documento = prompt(`A SuperFrete exige o CPF ou CNPJ de ${ped?.cliente?.nome || 'cliente'}. Peça ao cliente e digite aqui:`);
+      if (!documento) { sf.disabled = false; sf.textContent = 'Enviar para a SuperFrete'; return; }
+    }
+    try { const j = await api('POST', { id, enviarSuperfrete: true, documento }); pedidos = pedidos.map((p) => (p.id === id ? j.pedido : p)); render(); }
     catch (err) { alert(err.message); sf.disabled = false; sf.textContent = 'Enviar para a SuperFrete'; }
   });
   document.addEventListener('click', async (e) => {

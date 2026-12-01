@@ -28,16 +28,15 @@ export async function criarPreferencia(pedido, siteUrl) {
       unit_price: l.precoUnit,
       currency_id: 'BRL',
       ...(l.imagem ? { picture_url: `${siteUrl}${l.imagem}` } : {}),
-    })),
+    })).concat(pedido.frete.preco > 0 ? [{
+      // O frete vai como item: assim é sempre cobrado e entra no valor do pagamento
+      id: 'frete', title: `Frete ${pedido.frete.nome} (Correios via SuperFrete)`.slice(0, 250),
+      quantity: 1, unit_price: pedido.frete.preco, currency_id: 'BRL',
+    }] : []),
     payer: {
       name: nome, surname: resto.join(' '), email: c.email,
       phone: separarTelefone(c.telefone),
       address: { zip_code: c.cep, street_name: c.endereco, street_number: c.numero },
-    },
-    shipments: {
-      mode: 'not_specified',
-      cost: pedido.frete.preco,
-      receiver_address: { zip_code: c.cep, street_name: c.endereco, street_number: c.numero, apartment: c.complemento || undefined, city_name: c.cidade, state_name: c.uf },
     },
     back_urls: { success: voltar('ok'), pending: voltar('pendente'), failure: voltar('erro') },
     auto_return: 'approved',

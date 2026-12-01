@@ -22,6 +22,12 @@ const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
             <div class="input"><input id="nome" name="nome" autocomplete="name" required></div>
             <span class="err" data-err="nome" hidden></span>
           </div>
+          <div class="field">
+            <label for="documento">CPF ou CNPJ</label>
+            <div class="input"><input id="documento" name="documento" inputmode="numeric" autocomplete="off" placeholder="000.000.000-00" maxlength="18" required></div>
+            <span class="hint">Exigido pelos Correios para a etiqueta de envio.</span>
+            <span class="err" data-err="documento" hidden></span>
+          </div>
           <div class="lin">
             <div class="field">
               <label for="email">E-mail</label>
@@ -120,7 +126,7 @@ const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const $ = (s) => document.querySelector(s);
   const form = $('#co');
-  const CAMPOS = ['nome', 'email', 'telefone', 'cep', 'endereco', 'numero', 'complemento', 'bairro', 'cidade', 'uf'];
+  const CAMPOS = ['nome', 'documento', 'email', 'telefone', 'cep', 'endereco', 'numero', 'complemento', 'bairro', 'cidade', 'uf'];
   const KEY = 'zang-cliente-v1';
   let opcoes = [], cotadoPara = '';
   let cupom = null; // { codigo, percentual, desconto }
@@ -133,6 +139,13 @@ const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
   if (!form.cep.value && cepSalvo()) form.cep.value = cepSalvo();
   if (form.cep.value) form.cep.value = form.cep.value.replace(/\D/g, '').replace(/(\d{5})(\d{3})/, '$1-$2');
   mascaraCep(form.cep);
+  // Máscara de CPF / CNPJ
+  form.documento.addEventListener('input', () => {
+    const d = form.documento.value.replace(/\D/g, '').slice(0, 14);
+    form.documento.value = d.length <= 11
+      ? d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+      : d.replace(/(\d{2})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1/$2').replace(/(\d{4})(\d{1,2})$/, '$1-$2');
+  });
 
   function resumo() {
     const lista = itens();
@@ -223,6 +236,7 @@ const UFS = 'AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO R
     $('#erroGeral').hidden = true;
     const faltando = [];
     if (dados.nome.split(/\s+/).length < 2) faltando.push(['nome', 'Digite nome e sobrenome.']);
+    if (![11, 14].includes(dados.documento.replace(/\D/g, '').length)) faltando.push(['documento', 'Digite o CPF (11 números) ou CNPJ (14 números).']);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email)) faltando.push(['email', 'Digite um e-mail válido.']);
     if (dados.telefone.replace(/\D/g, '').length < 10) faltando.push(['telefone', 'Digite o telefone com DDD.']);
     if (dados.cep.replace(/\D/g, '').length !== 8) faltando.push(['cep', 'Digite um CEP com 8 números.']);

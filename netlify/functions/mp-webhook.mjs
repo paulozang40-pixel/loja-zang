@@ -32,7 +32,8 @@ export default async (req) => {
     pedido.pagamento = { id: String(pg.id), status: pg.status, metodo: pg.payment_method_id, valor: pg.transaction_amount };
 
     // Confere se o valor pago bate com o total do pedido
-    if (pg.status === 'approved' && Math.abs(Number(pg.transaction_amount) - pedido.total) > 0.05) {
+    const pago = Number(pg.transaction_amount) || 0, envio = Number(pg.shipping_amount) || 0;
+    if (pg.status === 'approved' && Math.abs(pago - pedido.total) > 0.05 && Math.abs(pago + envio - pedido.total) > 0.05) {
       pedido.alerta = `Valor pago (${pg.transaction_amount}) diferente do total do pedido (${pedido.total}). Confira antes de enviar.`;
     }
 

@@ -1,6 +1,6 @@
 import { timingSafeEqual } from 'node:crypto';
 import { buscar, listar, salvar } from '../../server/pedidos.mjs';
-import { json, lerCorpo, tratarErro } from '../../server/util.mjs';
+import { json, lerCorpo, tratarErro, documentoValido } from '../../server/util.mjs';
 import { adicionarAoCarrinho } from '../../server/superfrete.mjs';
 
 function autorizado(req) {
@@ -22,13 +22,19 @@ export default async (req) => {
   try {
     if (req.method === 'GET') return json({ pedidos: await listar() });
     if (req.method === 'POST') {
-      const { id, status, rastreio, enviarSuperfrete } = await lerCorpo(req);
+      const { id, status, rastreio, enviarSuperfrete, documento } = await lerCorpo(req);
       const p = await buscar(id);
       if (!p) return json({ erro: 'Pedido não encontrado.' }, 404);
       // Manda à mão para o carrinho da SuperFrete um pedido pago que não foi sozinho
       if (enviarSuperfrete) {
         if (p.status !== 'pago') return json({ erro: 'Só pedidos pagos podem ir para a SuperFrete.' }, 400);
         if (p.superfrete) return json({ erro: 'Este pedido já está na SuperFrete.' }, 409);
+        if (documento) {
+          const d = String(documento).replace(/\D/g, '');
+          if (!documentoValido(d)) return json({ erro: 'CPF ou CNPJ inválido. Confira os números.' }, 400);
+          p.cliente.documento = d;
+        }
+        if (!p.cliente.documento) return json({ erro: 'Falta o CPF ou CNPJ do cliente.' }, 400);
         try { p.superfrete = await adicionarAoCarrinho(p); delete p.superfreteErro; }
         catch (e) { p.superfreteErro = e.message.slice(0, 300); await salvar(p); return json({ erro: `A SuperFrete recusou: ${p.superfreteErro}`, pedido: p }, 502); }
         await salvar(p);

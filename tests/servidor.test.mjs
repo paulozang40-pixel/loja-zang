@@ -41,8 +41,14 @@ globalThis.fetch = async (url, opt = {}) => {
 };
 beforeEach(() => { chamadas = []; });
 
+// CPF de teste gerado aqui (dígitos verificadores calculados), não é de ninguém
+function cpfTeste(base = '123456789') {
+  const d = base.split('').map(Number);
+  for (const n of [9, 10]) { let s = 0; for (let i = 0; i < n; i++) s += d[i] * (n + 1 - i); d.push(((s * 10) % 11) % 10); }
+  return d.join('');
+}
 const CLIENTE = {
-  nome: 'Maria da Silva', email: 'maria@exemplo.com.br', telefone: '(45) 99999-1234',
+  nome: 'Maria da Silva', documento: cpfTeste(), email: 'maria@exemplo.com.br', telefone: '(45) 99999-1234',
   cep: '85807-050', endereco: 'Rua Pernambuco', numero: '100', complemento: '', bairro: 'Aclimação', cidade: 'Cascavel', uf: 'pr',
 };
 const post = (url, body, headers = {}) => new Request(url, { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...headers } });
@@ -116,7 +122,8 @@ test('checkout: preços e frete recalculados no servidor, preferência criada', 
   assert.equal(p.total, Math.round((27.5 * 2 + 44.9 + 39.9) * 100) / 100);
   const pref = chamadas.find((c) => c.url.endsWith('/checkout/preferences')).body;
   assert.equal(pref.external_reference, idPedido);
-  assert.equal(pref.shipments.cost, 39.9);
+  assert.equal(pref.items.find((i) => i.id === 'frete').unit_price, 39.9);
+  assert.equal(pref.shipments, undefined);
   assert.equal(pref.items[0].unit_price, 27.5);
   assert.equal(pref.notification_url, 'https://www.zangeditoracrista.com.br/api/mp-webhook');
   assert.equal(pref.payer.phone.area_code, '45');
@@ -263,9 +270,9 @@ test('checkout com cupom: desconto nos itens enviados ao Mercado Pago, frete che
   assert.equal(p.cupom.codigo, 'LANCAMENTO15');
   assert.equal(p.itens[0].precoUnit, Math.round(27.5 * 0.85 * 100) / 100);
   const pref = chamadas.slice(antes).find((c) => c.url.endsWith('/checkout/preferences')).body;
-  const soma = pref.items.reduce((s, i) => s + i.unit_price * i.quantity, 0) + pref.shipments.cost;
+  const soma = pref.items.reduce((s, i) => s + i.unit_price * i.quantity, 0);
   assert.ok(Math.abs(soma - p.total) < 0.001);
-  assert.equal(pref.shipments.cost, p.frete.preco);
+  assert.equal(pref.items.find((i) => i.id === 'frete').unit_price, p.frete.preco);
   assert.ok(Math.abs(p.total - (p.subtotal - p.cupom.desconto + p.frete.preco)) < 0.001);
 });
 
@@ -291,4 +298,20 @@ test('SUPERFRETE_ENVIAR_CARRINHO vazio ainda manda para a SuperFrete', async () 
     assert.ok(chamadas.slice(antes).some((c) => c.url.includes('/api/v0/cart')));
     assert.ok((await pedidos.buscar(id)).superfrete);
   } finally { delete process.env.SUPERFRETE_ENVIAR_CARRINHO; }
+});
+
+test('checkout exige CPF/CNPJ válido e ele vai para a SuperFrete', async () => {
+  const { documentoValido } = await import('../server/util.mjs');
+  assert.equal(documentoValido(CLIENTE.documento), true);
+  assert.equal(documentoValido('11111111111'), false);
+  const r = await checkout(post('https://x/api/checkout', { cliente: { ...CLIENTE, documento: '123' }, itens: [{ id: 'voce-sabia', qtd: 1 }], freteServico: 1 }));
+  assert.equal(r.status, 400);
+  assert.ok((await r.json()).campos.documento);
+  const { adicionarAoCarrinho } = await import('../server/superfrete.mjs');
+  const antes = chamadas.length;
+  const ok = await checkout(post('https://x/api/checkout', { cliente: CLIENTE, itens: [{ id: 'hinos-antigos--luxo', qtd: 1 }], freteServico: 2 }));
+  const p = await pedidos.buscar((await ok.json()).pedido);
+  await adicionarAoCarrinho(p);
+  const cart = chamadas.slice(antes).find((c) => c.url.includes('/api/v0/cart')).body;
+  assert.equal(cart.to.document, CLIENTE.documento);
 });
