@@ -2411,6 +2411,376 @@
    "precoMax": 44.9
   },
   {
+   "slug": "agenda-crista-masculina-2027-1-dia-por-pagina",
+   "nome": "Agenda Cristã Masculina 2027 – 1 Dia por Página",
+   "categoria": "agendas",
+   "subtitulo": "Uma página inteira para cada dia, com versículo bíblico",
+   "descricao": [
+    "Para o homem que tem muitos compromissos e quer espaço de verdade para anotar: cada dia de 2027 tem uma página inteira, com data impressa, horários das 7h às 20h e um versículo bíblico diferente no rodapé.",
+    "Encadernação wire-o, que abre totalmente e facilita a escrita, e capa laminada resistente, em 8 modelos masculinos. Formato A5, fácil de levar na pasta ou na mochila.",
+    "Um presente para pastores, presbíteros, diáconos, líderes, profissionais e irmãos da igreja."
+   ],
+   "ficha": [
+    [
+     "Ano",
+     "2027 (datada)"
+    ],
+    [
+     "Formato",
+     "A5 (14,8 × 21 cm)"
+    ],
+    [
+     "Dias",
+     "um por página (365 dias)"
+    ],
+    [
+     "Horários",
+     "das 7h às 20h"
+    ],
+    [
+     "Encadernação",
+     "Wire-o"
+    ],
+    [
+     "Capa",
+     "Laminada"
+    ]
+   ],
+   "novo": true,
+   "destaque": true,
+   "variantes": [
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--leao-seja-forte-e-corajoso",
+     "nome": "Leão Seja Forte e Corajoso",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-seja-forte-e-corajoso-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-seja-forte-e-corajoso-0-480.webp",
+       "w": 787,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--seja-forte-e-corajoso-azul",
+     "nome": "Seja Forte e Corajoso Azul",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-seja-forte-e-corajoso-azul-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-seja-forte-e-corajoso-azul-0-480.webp",
+       "w": 767,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--escudo-da-fe",
+     "nome": "Escudo da Fé",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-escudo-da-fe-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-escudo-da-fe-0-480.webp",
+       "w": 784,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--jesus-nome-acima-de-todo-nome",
+     "nome": "Jesus, Nome Acima de Todo Nome",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-jesus-nome-acima-de-todo-nome-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-jesus-nome-acima-de-todo-nome-0-480.webp",
+       "w": 784,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--jesus-salva",
+     "nome": "Jesus Salva",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-jesus-salva-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-jesus-salva-0-480.webp",
+       "w": 785,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--tudo-posso",
+     "nome": "Tudo Posso",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-tudo-posso-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-tudo-posso-0-480.webp",
+       "w": 785,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--leao-aquarela",
+     "nome": "Leão Aquarela",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-aquarela-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-aquarela-0-480.webp",
+       "w": 786,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-masculina-2027-1-dia-por-pagina--leao-colorido",
+     "nome": "Leão Colorido",
+     "preco": 64.9,
+     "atacado": [],
+     "peso": 1.0,
+     "dims": {
+      "altura": 6.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-colorido-0-960.webp",
+       "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-leao-colorido-0-480.webp",
+       "w": 786,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-0-960.webp",
+     "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-0-480.webp",
+     "w": 960,
+     "h": 960,
+     "fundo": "foto"
+    },
+    {
+     "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-1-960.webp",
+     "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-1-480.webp",
+     "w": 960,
+     "h": 813,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-2-960.webp",
+     "thumb": "/img/p/agenda-crista-masculina-2027-1-dia-por-pagina-extra-2-480.webp",
+     "w": 960,
+     "h": 960,
+     "fundo": "foto"
+    }
+   ],
+   "precoMin": 64.9,
+   "precoMax": 64.9
+  },
+  {
+   "slug": "agenda-mulher-virtuosa-2027",
+   "nome": "Agenda Mulher Virtuosa 2027",
+   "categoria": "agendas",
+   "subtitulo": "Com devocionais, estudos bíblicos e dicas em cada página",
+   "descricao": [
+    "\"Mulher virtuosa, quem a achará?\" (Provérbios 31.10). A Agenda Mulher Virtuosa 2027 acompanha a mulher cristã o ano todo: organizar compromissos, cuidar do lar e da família e separar um momento diário com Deus.",
+    "Em cada página dos dias há um conteúdo curto e direto: um devocional, uma dica prática, um estudo bíblico, a história de uma mulher da Bíblia ou uma oração. São 186 conteúdos ao longo do ano.",
+    "Traz calendários 2027 e 2028, feriados e datas cristãs, as 7 virtudes de Provérbios 31, metas do ano, abertura e fechamento de cada mês com controle das finanças do lar, cardápio da semana, pedidos de oração e aniversariantes.",
+    "Visual floral delicado (rosa, vinho, dourado e verde), letra grande, abas coloridas com o nome do mês e encadernação wire-o, que abre totalmente plana."
+   ],
+   "ficha": [
+    [
+     "Ano",
+     "2027 (datada)"
+    ],
+    [
+     "Formato",
+     "A5 (14,8 × 21 cm)"
+    ],
+    [
+     "Páginas",
+     "252, coloridas"
+    ],
+    [
+     "Dias",
+     "dois por página"
+    ],
+    [
+     "Encadernação",
+     "Wire-o"
+    ],
+    [
+     "Organização",
+     "Pr. Paulo Zang"
+    ],
+    [
+     "Textos bíblicos",
+     "Almeida Revista e Corrigida"
+    ]
+   ],
+   "novo": true,
+   "destaque": true,
+   "variantes": [
+    {
+     "id": "agenda-mulher-virtuosa-2027",
+     "nome": null,
+     "preco": 54.9,
+     "atacado": [],
+     "peso": 0.45,
+     "dims": {
+      "altura": 3.0,
+      "largura": 17.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-mulher-virtuosa-2027-0-960.webp",
+       "thumb": "/img/p/agenda-mulher-virtuosa-2027-0-480.webp",
+       "w": 731,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-0-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-0-480.webp",
+     "w": 691,
+     "h": 960,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-1-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-1-480.webp",
+     "w": 960,
+     "h": 903,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-2-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-2-480.webp",
+     "w": 960,
+     "h": 947,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-3-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-3-480.webp",
+     "w": 954,
+     "h": 960,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-4-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-4-480.webp",
+     "w": 960,
+     "h": 947,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-5-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-5-480.webp",
+     "w": 960,
+     "h": 947,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-6-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-6-480.webp",
+     "w": 960,
+     "h": 947,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-mulher-virtuosa-2027-extra-7-960.webp",
+     "thumb": "/img/p/agenda-mulher-virtuosa-2027-extra-7-480.webp",
+     "w": 960,
+     "h": 951,
+     "fundo": "branco"
+    }
+   ],
+   "precoMin": 54.9,
+   "precoMax": 54.9
+  },
+  {
    "slug": "agenda-crista-feminina-permanente",
    "nome": "Agenda Cristã Feminina Permanente",
    "categoria": "agendas",
