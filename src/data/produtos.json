@@ -1391,6 +1391,145 @@
    "precoMax": 14.9
   },
   {
+   "slug": "revista-os-apostolos-de-cristo",
+   "nome": "Os Apóstolos de Cristo – Revista de EBD",
+   "categoria": "ebd",
+   "subtitulo": "Do chamado ao martírio: os Doze, Matias e Paulo na Bíblia e na história",
+   "descricao": [
+    "Revista para a Escola Bíblica com 13 lições, uma para cada apóstolo: Pedro, André, Tiago, João, Filipe, Bartolomeu, Tomé, Mateus, Tiago filho de Alfeu, Judas Tadeu, Simão o Zelote, Matias e Paulo.",
+    "Cada lição mostra o chamado e o ministério do apóstolo nos Evangelhos e em Atos, o que os escritores cristãos antigos contam sobre a obra dele depois da Ascensão e a tradição sobre a sua morte, deixando claro o que é Bíblia, o que é história e o que é tradição.",
+    "Revista do Aluno: o texto completo das 13 lições, com leitura bíblica, verdade prática, mapas e questionário (100 páginas).",
+    "Revista do Professor: todo o texto do aluno, na mesma ordem, mais de 60 quadros de subsídio, quadros \"Fonte histórica\" com os trechos dos escritores antigos, mapas, panorama com linha do tempo da era apostólica e gabarito dos questionários (246 páginas)."
+   ],
+   "ficha": [
+    [
+     "Lições",
+     "13"
+    ],
+    [
+     "Formato",
+     "A5 (14,8 × 21 cm)"
+    ],
+    [
+     "Páginas",
+     "100 (Aluno) e 246 (Professor)"
+    ],
+    [
+     "Miolo",
+     "Colorido"
+    ],
+    [
+     "Autor",
+     "Pr. Paulo Zang"
+    ],
+    [
+     "Textos bíblicos",
+     "Almeida Revista e Corrigida"
+    ]
+   ],
+   "novo": true,
+   "destaque": true,
+   "variantes": [
+    {
+     "id": "revista-os-apostolos-de-cristo--aluno",
+     "nome": "Revista do Aluno",
+     "preco": 19.2,
+     "atacado": [],
+     "peso": 0.2,
+     "dims": {
+      "altura": 2.0,
+      "largura": 16.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/revista-os-apostolos-de-cristo-aluno-0-960.webp",
+       "thumb": "/img/p/revista-os-apostolos-de-cristo-aluno-0-480.webp",
+       "w": 717,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "revista-os-apostolos-de-cristo--professor",
+     "nome": "Revista do Professor",
+     "preco": 34.5,
+     "atacado": [],
+     "peso": 0.4,
+     "dims": {
+      "altura": 3.0,
+      "largura": 16.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/revista-os-apostolos-de-cristo-professor-0-960.webp",
+       "thumb": "/img/p/revista-os-apostolos-de-cristo-professor-0-480.webp",
+       "w": 723,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-0-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-0-480.webp",
+     "w": 939,
+     "h": 960,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-1-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-1-480.webp",
+     "w": 960,
+     "h": 704,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-2-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-2-480.webp",
+     "w": 960,
+     "h": 704,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-3-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-3-480.webp",
+     "w": 960,
+     "h": 704,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-4-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-4-480.webp",
+     "w": 960,
+     "h": 713,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-5-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-5-480.webp",
+     "w": 960,
+     "h": 704,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/revista-os-apostolos-de-cristo-extra-6-960.webp",
+     "thumb": "/img/p/revista-os-apostolos-de-cristo-extra-6-480.webp",
+     "w": 960,
+     "h": 713,
+     "fundo": "branco"
+    }
+   ],
+   "precoMin": 19.2,
+   "precoMax": 34.5
+  },
+  {
    "slug": "hinos-antigos",
    "nome": "Hinos Antigos",
    "categoria": "hinarios",
