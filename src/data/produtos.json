@@ -1810,6 +1810,141 @@
    "precoMax": 44.9
   },
   {
+   "slug": "agenda-crista-feminina-floral-violeta-2027",
+   "nome": "Agenda Cristã Feminina Floral Violeta 2027",
+   "categoria": "agendas",
+   "subtitulo": "Dois dias por página, com um versículo para cada dia",
+   "descricao": [
+    "Flores em aquarela em todas as páginas diárias, linhas para anotar compromissos e um versículo bíblico para cada um dos 365 dias de 2027. São dois dias por página, com data e dia da semana.",
+    "Traz calendários de 2027 e 2028 com feriados nacionais, abertura ilustrada em cada mês, datas importantes, contatos, dados pessoais e espaços para anotações.",
+    "Escolha entre três capas: Rosa Violeta, Floral Aquarela e Borboleta. Um presente para mães, amigas, pastoras, líderes e irmãs da igreja."
+   ],
+   "ficha": [
+    [
+     "Ano",
+     "2027 (datada)"
+    ],
+    [
+     "Formato",
+     "A5 (14,8 × 21 cm)"
+    ],
+    [
+     "Dias",
+     "dois por página"
+    ],
+    [
+     "Páginas",
+     "222"
+    ],
+    [
+     "Encadernação",
+     "Wire-o"
+    ]
+   ],
+   "novo": true,
+   "destaque": true,
+   "variantes": [
+    {
+     "id": "agenda-crista-feminina-floral-violeta-2027--rosa-violeta",
+     "nome": "Rosa Violeta",
+     "preco": 44.9,
+     "atacado": [],
+     "peso": 0.4,
+     "dims": {
+      "altura": 8.0,
+      "largura": 16.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-rosa-violeta-0-960.webp",
+       "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-rosa-violeta-0-480.webp",
+       "w": 960,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-feminina-floral-violeta-2027--floral-aquarela",
+     "nome": "Floral Aquarela",
+     "preco": 44.9,
+     "atacado": [],
+     "peso": 0.4,
+     "dims": {
+      "altura": 8.0,
+      "largura": 16.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-floral-aquarela-0-960.webp",
+       "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-floral-aquarela-0-480.webp",
+       "w": 960,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    },
+    {
+     "id": "agenda-crista-feminina-floral-violeta-2027--borboleta",
+     "nome": "Borboleta",
+     "preco": 44.9,
+     "atacado": [],
+     "peso": 0.4,
+     "dims": {
+      "altura": 8.0,
+      "largura": 16.0,
+      "comprimento": 23.0
+     },
+     "gtin": null,
+     "imagens": [
+      {
+       "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-borboleta-0-960.webp",
+       "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-borboleta-0-480.webp",
+       "w": 960,
+       "h": 960,
+       "fundo": "branco"
+      }
+     ]
+    }
+   ],
+   "extras": [
+    {
+     "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-0-960.webp",
+     "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-0-480.webp",
+     "w": 960,
+     "h": 957,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-1-960.webp",
+     "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-1-480.webp",
+     "w": 960,
+     "h": 932,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-2-960.webp",
+     "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-2-480.webp",
+     "w": 960,
+     "h": 874,
+     "fundo": "branco"
+    },
+    {
+     "src": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-3-960.webp",
+     "thumb": "/img/p/agenda-crista-feminina-floral-violeta-2027-extra-3-480.webp",
+     "w": 960,
+     "h": 915,
+     "fundo": "branco"
+    }
+   ],
+   "precoMin": 44.9,
+   "precoMax": 44.9
+  },
+  {
    "slug": "agenda-salao-de-beleza-2027",
    "nome": "Agenda 2027 Estúdio de Beleza – 1 Dia por Página",
    "categoria": "agendas",
