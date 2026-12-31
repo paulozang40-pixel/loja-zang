@@ -29,7 +29,7 @@ agenda = {
     'variantes': [{'id': slug, 'nome': None, 'preco': 68.9, 'atacado': [], 'peso': 1.0,
                    'dims': {'altura': 6.0, 'largura': 17.0, 'comprimento': 23.0}, 'gtin': None,
                    'imagens': [img('01_capa_agenda_salao_2027.jpg', '0')]}],
-    'extras': [img(f, f'extra-{n}') for n, f in enumerate([
+    'extras': [img(f, f'interna-{n}') for n, f in enumerate([
         '03_um_dia_por_pagina.jpg', '04_cliente_procedimento_valor.jpg', '05_financeiro_do_dia.jpg',
         '06_fechamento_do_mes.jpg', '07_calendarios_2027_2028.jpg', '08_o_que_tem_dentro.jpg'])],
     'precoMin': 68.9, 'precoMax': 68.9,
