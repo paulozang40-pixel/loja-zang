@@ -1871,9 +1871,9 @@
      "gtin": null,
      "imagens": [
       {
-       "src": "/img/p/agenda-do-pastor-2027-0-960.webp",
-       "thumb": "/img/p/agenda-do-pastor-2027-0-480.webp",
-       "w": 800,
+       "src": "/img/p/agenda-do-pastor-2027-capa-960.webp",
+       "thumb": "/img/p/agenda-do-pastor-2027-capa-480.webp",
+       "w": 960,
        "h": 960,
        "fundo": "branco"
       }
